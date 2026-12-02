@@ -467,13 +467,14 @@ try:
                 log("ERROR: Unknown presence API structure in 'main'.")
                 party_state = priv_presence["partyPresenceData"]["partyState"]
             
-            if (
-                priv_presence["provisioningFlow"] == "CustomGame"
-                or party_state == "CUSTOM_GAME_SETUP"
-            ):
+            match_data = priv_presence.get("matchPresenceData") or {}
+            provisioning_flow = priv_presence.get("provisioningFlow", match_data.get("provisioningFlow"))
+            if provisioning_flow == "CustomGame" or party_state == "CUSTOM_GAME_SETUP":
                 gamemode = "Custom Game"
             else:
-                gamemode = gamemodes.get(priv_presence["queueId"])
+                party_data = priv_presence.get("partyPresenceData") or {}
+                queue_id = priv_presence.get("queueId", match_data.get("queueId", party_data.get("queueId")))
+                gamemode = gamemodes.get(queue_id)
 
             heartbeat_data = {
                 "time": int(time.time()),
