@@ -1,5 +1,5 @@
 {
-   "status_good": true,
-   "message_to_display": "Finally fixed annoying new update notifier with 1.26",
-   "print_message": false
+  "status_good": true,
+  "message_to_display": "vRY 3.0.2 and earlier crash on startup. If you're using one of these versions, download the latest release.",
+  "print_message": true
 }
