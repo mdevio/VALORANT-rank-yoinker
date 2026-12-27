@@ -272,6 +272,9 @@ class Rpc:
         if "matchPresenceData" in presence: # Check for nested structure
             match_data = presence.get("matchPresenceData", {}) or {}
             party_data = presence.get("partyPresenceData", {}) or {}
+            player_data = presence.get("playerPresenceData", {}) or {}
+            # The code below reads queueId, provisioningFlow and the score from the top level.
+            presence = {**player_data, **party_data, **match_data, **presence}
             
             session_state = match_data.get("sessionLoopState")
             match_map = match_data.get("matchMap", "")
